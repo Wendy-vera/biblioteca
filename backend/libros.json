@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "title": "Cien años de soledad",
+    "author": "Gabriel García Márquez",
+    "category": "Novela",
+    "year": 1967,
+    "isbn": "978-8497592208",
+    "qty": 7,
+    "desc": "Narra la historia de siete generaciones de la familia Buendía en el pueblo ficticio de Macondo. Mezclando realismo mágico y tragedia, la novela relata cómo la familia, marcada por el incesto y la soledad, repite sus errores hasta su apocalíptica desaparición.",
+    "cover": "https://m.media-amazon.com/images/I/81rIKOLfYSL._AC_UF1000,1000_QL80_.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Satanás",
+    "author": "Mario Mendoza",
+    "category": "Novela",
+    "year": 2002,
+    "isbn": "9786287650527",
+    "qty": 2,
+    "desc": "Es un crudo relato sobre la presencia del mal y la descomposición social en Bogotá, inspirado en la masacre real del restaurante Pozzetto en 1986. La obra entrelaza las vidas de personajes acosados por traumas, vicios y una violencia cotidiana que converge en un final trágico.",
+    "cover": "https://images.nextory.com/9786287650527.jpg"
+  },
+  {
+    "id": 3,
+    "title": "El libro de la ciencia",
+    "author": "Varios autores",
+    "category": "Ciencia",
+    "year": 2014,
+    "isbn": "9780241668382",
+    "qty": 1,
+    "desc": "Es una obra de divulgación que recorre la evolución del pensamiento científico desde el año a.C. hasta la actualidad.",
+    "cover": "https://b2clibrerianacional.vtexassets.com/arquivos/ids/341903/Portada---EL-LIBRO-DE-LA-CIENCIA.jpg?v=638647822571070000"
+  }
+]
