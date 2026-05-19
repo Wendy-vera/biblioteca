@@ -1,11 +1,11 @@
 # Biblioteca
 
 ## Descripción
-```
+
 Web para administrar una biblioteca de libros, permitiendo registrar libros, autores, categorías y préstamos mediante js.
 
 El objetivo es permitir la creacion de libros, edicion, eliminacion, junto con su busqueda y gestion de prestamos.
-```
+
 
 ## Estructura de carpetas
 
