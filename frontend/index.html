@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Libros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <h1>Gestión de Libros</h1>
+  </header>
+
+  <main>
+    <div class="search-row">
+      <span class="search-label">Buscador</span>
+      <div class="search-wrap">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input class="buscar-input" id="buscarInput" type="text" placeholder="Ej. Cien años de soledad">
+      </div>
+      <button class="btn-crear" id="btnCrear">CREAR</button>
+    </div>
+
+    <div class="filtros-row">
+      <button class="filtro-btn active" data-cat="">Todos</button>
+      <button class="filtro-btn" data-cat="Novela">Novela</button>
+      <button class="filtro-btn" data-cat="Ciencia">Ciencia</button>
+      <button class="filtro-btn" data-cat="Historia">Historia</button>
+      <button class="filtro-btn" data-cat="Poesía">Poesía</button>
+      <button class="filtro-btn filtro-avail">Solo disponibles</button>
+      <button class="filtro-btn btn-loans-open" id="loansBtn">
+        Préstamos <span class="count-badge" id="loanCountBadge">0</span>
+      </button>
+    </div>
+
+    <div id="libroList"></div>
+  </main>
+
+  <div class="modal-overlay" id="bookModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Crear libro</h2>
+      </div>
+      <div class="modal-body">
+
+        <div class="form-row">
+          <div class="form-label">Título </div>
+          <div class="form-field">
+            <input type="text" id="fTitle" placeholder="Ingrese el título del libro">
+            <div class="error-msg" id="errTitle"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-label">Autor </div>
+          <div class="form-field">
+            <input type="text" id="fAuthor" placeholder="Ingrese el nombre del autor">
+            <div class="error-msg" id="errAuthor"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-label">Categoría </div>
+          <div class="form-field">
+            <select id="fCategory">
+              <option value="" class="placeholder-option" selected>Seleccione una categoría</option>
+              <option value="Novela">Novela</option>
+              <option value="Ciencia">Ciencia</option>
+              <option value="Historia">Historia</option>
+              <option value="Poesía">Poesía</option>
+            </select>
+            <div class="error-msg" id="errCategory"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-label">Año de publicación </div>
+          <div class="form-field">
+            <input type="number" id="fYear" placeholder="Ej. 1967" min="1000" max="2030">
+            <div class="error-msg" id="errYear"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-label">ISBN-13 </div>
+          <div class="form-field">
+            <input type="text" id="fISBN" placeholder="Ej. 978-8497592208">
+            <div class="error-msg" id="errISBN"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-label">Cantidad disponible </div>
+          <div class="form-field">
+            <input type="number" id="fQty" placeholder="0" min="0">
+            <div class="error-msg" id="errQty"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-label">URL de portada </div>
+          <div class="form-field">
+            <input type="url" id="fCover" placeholder="https://ejemplo.com/portada.jpg">
+            <div class="error-msg" id="errCover"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-label">Descripción </div>
+          <div class="form-field">
+            <textarea id="fDesc" placeholder="Ingrese la descripción del libro"></textarea>
+            <div class="error-msg" id="errDesc"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-confirm" id="modalConfirmBtn">CREAR</button>
+        <button class="btn-cancel"  id="modalCancelBtn">CANCELAR</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="loansModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Gestión de Préstamos</h2>
+      </div>
+      <div class="modal-body">
+        <div class="tab-row">
+          <button class="tab-btn active" id="tabActive">Activos</button>
+          <button class="tab-btn" id="tabHistory">Historial</button>
+        </div>
+        <div class="loans-list" id="loansList"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="loansCancelBtn">CERRAR</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/validate.js"></script>
+  <script src="js/create.js"></script>
+  <script src="js/read.js"></script>
+  <script src="js/update.js"></script>
+  <script src="js/delete.js"></script>
+  <script src="js/dom.js"></script>
+</body>
+</html>
